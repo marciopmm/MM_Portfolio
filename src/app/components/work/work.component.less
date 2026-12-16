@@ -5,14 +5,12 @@ section {
 
     &.gradient {
         position: relative;
-        background-image: linear-gradient(
-            to bottom,
-            @work-bgnd-from,
-            @work-bgnd-to
-        );
+        background-image: linear-gradient(to bottom,
+                @work-bgnd-from,
+                @work-bgnd-to );
         z-index: 1;
     }
-    
+
     &.gradient::before {
         position: absolute;
         content: "";
@@ -20,16 +18,14 @@ section {
         right: 0;
         bottom: 0;
         left: 0;
-        background-image: linear-gradient(
-            to bottom,
-            @work-bgnd-to,
-            @work-bgnd-hover-to
-        );
+        background-image: linear-gradient(to bottom,
+                @work-bgnd-to,
+                @work-bgnd-hover-to );
         z-index: -1;
         transition: opacity 0.5s linear;
         opacity: 0;
     }
-    
+
     &.gradient:hover::before {
         opacity: 1;
     }
@@ -42,8 +38,8 @@ section {
     h3 {
         margin: 30px 0 10px 10px;
     }
-    
-    
+
+
 
     p.explain {
         margin-left: 10px;
@@ -54,22 +50,24 @@ section {
         margin-top: 20px;
         text-align: center;
 
-        
+
     }
 
     div.projects {
-        display: flex;
-        flex-wrap: wrap;
+        counter-reset: work-item;
 
         div.item {
-            flex: 1;
-            min-width: 33%;
+            counter-increment: work-item;
             padding: 20px;
 
             h4 {
-                text-align: center;
+                text-align: left;
                 font-size: 1.1em;
                 color: @project-color;
+
+                &::before {
+                    content: counter(work-item) ". ";
+                }
             }
 
             p.project {
@@ -78,7 +76,45 @@ section {
             }
         }
 
-        
+        div.project {
+            display: grid;
+            grid-template-columns: 72px minmax(0, 1fr);
+            align-items: center;
+            column-gap: 10px;
+            row-gap: 12px;
+            margin-top: 10px;
+            text-align: left;
+
+            div.logo {
+                grid-column: 1;
+                grid-row: 1;
+
+                img {
+                    display: block;
+                    width: 72px;
+                    height: 72px;
+                    object-fit: contain;
+                }
+            }
+
+            div.info {
+                grid-column: 2;
+                grid-row: 1;
+            }
+
+            div.project-description {
+                grid-column: 1 / -1;
+
+                tr {
+                    border-bottom: 1px solid @project-exp-color;
+
+                    td.label {
+                        text-align: right;
+                        padding-right: 10px;
+                    }
+                }
+            }
+        }
     }
 
     div.articles {
@@ -92,26 +128,26 @@ section {
 
             p {
                 text-align: center;
-                
+
                 a {
                     font-size: 0.9em;
                     color: @project-color;
                 }
 
-                a:link, a:active, a:visited {
+                a:link,
+                a:active,
+                a:visited {
                     color: @default-font-color;
                     text-decoration: none;
                 }
-        
+
                 a:hover {
                     color: @hover-font-color;
                     text-decoration: underline;
                 }
             }
 
-            
-        }
 
-        
+        }
     }
 }
