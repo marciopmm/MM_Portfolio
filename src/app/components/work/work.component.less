@@ -105,6 +105,27 @@ section {
             div.project-description {
                 grid-column: 1 / -1;
 
+                img.solution-diagram {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                }
+
+                table {
+                    width: 100%;
+                }
+
+                &.with-diagram {
+                    display: grid;
+                    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+                    align-items: start;
+                    gap: 20px;
+
+                    @media (max-width: 767px) {
+                        grid-template-columns: 1fr;
+                    }
+                }
+
                 tr {
                     border-bottom: 1px solid @project-exp-color;
 
